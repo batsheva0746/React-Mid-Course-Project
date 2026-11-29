@@ -1,16 +1,69 @@
-# React + Vite
+# React Mid-Course Project
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+A React project made of two parts: a **custom on-screen keyboard** and a **"Get to 100" game**.
 
-Currently, two official plugins are available:
+🔗 **Live demo:** https://batsheva0746.github.io/React-Mid-Course-Project/
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## ✨ Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+### ⌨️ Custom Keyboard
+- A fully working on-screen keyboard built from scratch
+- Every key press is displayed on the screen in real time
+- Text styling: color, bold, underline and font family
+- Space, Enter, Backspace, Clear, Caps Lock, Shift
+- Language switching and emojis
 
-## Expanding the Oxlint configuration
+### 🎮 Get to 100
+- A multiplayer game (3 or more players)
+- Each player starts with a random number and tries to reach **100**
+- Available moves: `+1`, `-1`, `*2`, `/2`
+- Players play in turns; the last player remaining keeps playing until they reach 100
+- Winners table showing the place, name and number of steps
+- The winner's card gets a confetti burst and a "winner" stamp
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+---
+
+## 🛠️ Built With
+
+- [React](https://react.dev/)
+- [Vite](https://vitejs.dev/)
+- CSS (custom styling, animations)
+- GitHub Pages (deployment)
+
+---
+
+## 🚀 Running Locally
+
+```bash
+# 1. Clone the repository
+git clone https://github.com/batsheva0746/React-Mid-Course-Project.git
+
+# 2. Enter the project folder
+cd React-Mid-Course-Project
+
+# 3. Install dependencies
+npm install
+
+# 4. Start the development server
+npm run dev
+```
+
+Then open the address shown in the terminal (usually `http://localhost:5173`).
+
+---
+
+## 📦 Deploying
+
+```bash
+npm run deploy
+```
+
+Builds the project and publishes it to the `gh-pages` branch.
+
+---
+
+## 👩‍💻 Author
+
+Design & Code by **Bat-sheva Petersburgsky**
