@@ -470,9 +470,9 @@ h2 + div:not(.output-panel):not(.show-letters):not(.keyboard) {
     }
 }
 
-/* חותמת "ניצח :)" */
+/* חותמת "תניצח :) */
 .user-card.winner::after {
-    content: "ניצח :)";
+    content: "תניצח :)";
     position: absolute;
     top: 50%;
     left: 50%;
