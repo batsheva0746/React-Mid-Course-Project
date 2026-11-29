@@ -472,7 +472,7 @@ h2 + div:not(.output-panel):not(.show-letters):not(.keyboard) {
 
 /* חותמת "תניצח :) */
 .user-card.winner::after {
-    content: "תניצח :)";
+    content: "ניצחת :)";
     position: absolute;
     top: 50%;
     left: 50%;
