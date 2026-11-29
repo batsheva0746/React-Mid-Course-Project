@@ -2,7 +2,7 @@ const SingleLetter = ({ singleletter }) => {
     if (singleletter.type === "newLine")
         return <div style={{ height: "20px" }}></div>
     if (singleletter.type === "space")
-        return <>    </>
+        return <span style={{ whiteSpace: "pre-wrap" }}>{" "}</span>
 
     return (
         <span style={{

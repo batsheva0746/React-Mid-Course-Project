@@ -26,7 +26,14 @@ const UserCard = ({user,updateUser}) => {
         updateUser(newUser)
     }
   return (
-     <div className={`user-card ${user.disabled ? "disabled" : "active"}`}>
+     <div className={`user-card ${user.disabled ? "disabled" : "active"} ${user.win ? "winner" : ""}`}>
+        {user.win && (
+            <div className="confetti">
+                {Array.from({ length: 14 }).map((_, i) => (
+                    <i key={i} style={{ "--i": i }}></i>
+                ))}
+            </div>
+        )}
         <h2>{user.name}</h2>
         <h1 className="user-number">{user.num}</h1>
         <h5>Steps: {user.steps}</h5>

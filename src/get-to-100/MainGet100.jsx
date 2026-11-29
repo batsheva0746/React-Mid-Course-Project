@@ -37,6 +37,8 @@ const MainGet100 = () => {
         const nextIndex = activeUsers.findIndex(u => u.id === newUser.id)
         const nextUser = activeUsers[(nextIndex + 1) % activeUsers.length]
         const userMap = users.map(u => {
+            if(activeUsers.length===1&&u.id === newUser.id&&newUser.win===false)
+                return { ...newUser, disabled: false }
             if (u.id === newUser.id)
                 return newUser
             if (nextUser && u.id === nextUser.id)
@@ -45,7 +47,7 @@ const MainGet100 = () => {
         })
         setUsers(userMap)
         if (newUser.num === 100) {
-            setUserWin(newUser)
+            setUserWin([...userWin,newUser])
             setActiveUsers(activeUsers.filter(u => u.id != newUser.id))
         }
     }
@@ -63,7 +65,7 @@ const MainGet100 = () => {
                 <button onClick={() => { startGameClick() }}>Start Game</button>
             }
 
-            {userWin && <Wins userWin={userWin} />}
+            {userWin.length > 0 && <Wins userWin={userWin} />}
             {view}
         </div>
     )
