@@ -1,4 +1,4 @@
-const UserCard = ({user,updateUser}) => {
+const UserCard = ({user,updateUser,leaveUser}) => {
     const plusOne=()=>{
         const newUser={...user,num:user.num+1,steps:user.steps+1,disabled:true}
         if(newUser.num===100)
@@ -28,6 +28,7 @@ const UserCard = ({user,updateUser}) => {
   return (
      <div className={`user-card ${user.disabled ? "disabled" : "active"} ${user.win ? "winner" : ""}`}>
         {user.win && (
+            //הוספת אפקט של קונפטי כאשר המשתמש מנצח--הוספתי את זה בשביל CSS יפה :)
             <div className="confetti">
                 {Array.from({ length: 14 }).map((_, i) => (
                     <i key={i} style={{ "--i": i }}></i>
@@ -41,6 +42,7 @@ const UserCard = ({user,updateUser}) => {
         <button disabled={user.disabled} onClick={minusOne}>-1</button>
         <button disabled={user.disabled} onClick={double}>*2</button>
         <button disabled={user.disabled} onClick={Divide}>/2</button>
+        <button onClick={() => leaveUser(user.id)}>leave</button>
     </div>
   )
 }

@@ -8,7 +8,7 @@ const MainGet100 = () => {
     const [users, setUsers] = useState([])
     const [userWin, setUserWin] = useState([])
     const [activeUsers, setActiveUsers] = useState([])
-    const [start,setStart]=useState(false)
+    const [start, setStart] = useState(false)
     const startGameClick = () => {
         setStart(true)
         setGAmeStatus(true)
@@ -37,7 +37,7 @@ const MainGet100 = () => {
         const nextIndex = activeUsers.findIndex(u => u.id === newUser.id)
         const nextUser = activeUsers[(nextIndex + 1) % activeUsers.length]
         const userMap = users.map(u => {
-            if(activeUsers.length===1&&u.id === newUser.id&&newUser.win===false)
+            if (activeUsers.length === 1 && u.id === newUser.id && newUser.win === false)
                 return { ...newUser, disabled: false }
             if (u.id === newUser.id)
                 return newUser
@@ -47,21 +47,50 @@ const MainGet100 = () => {
         })
         setUsers(userMap)
         if (newUser.num === 100) {
-            setUserWin([...userWin,newUser])
+            setUserWin([...userWin, newUser])
             setActiveUsers(activeUsers.filter(u => u.id != newUser.id))
         }
     }
+
+    const leaveUser = (id) => {
+        const leaving = users.find(u => u.id === id)
+        const idx = activeUsers.findIndex(u => u.id === id)
+        const nextUser = activeUsers[(idx + 1) % activeUsers.length]
+
+        setUsers(users
+            .filter(u => u.id !== id)
+            .map(u => (!leaving.disabled && nextUser.id !== id && u.id === nextUser.id)
+                ? { ...u, disabled: false }
+                : u))
+        setActiveUsers(activeUsers.filter(u => u.id !== id))
+    }
+    const resetGame = () => {
+        setGAmeStatus(false)
+        setStart(false)
+        setUsers([])
+        setUserWin([])
+        setActiveUsers([])
+    }
     let view = null
-    if (gameStatus === true) {
-        view=<MainGame users={users} updateUser={updateUser} />
+    if (gameStatus === true && users.length === 0) {
+        view = <div className="game-over">
+            <h2>המשחק נגמר</h2>
+            <button onClick={resetGame}>משחק חדש</button>
+        </div>
     }
-    else{
-        view=<AddUsers addUser={addUser} />
+    else if (gameStatus === true) {
+        view = <MainGame users={users} updateUser={updateUser} leaveUser={leaveUser} />
     }
+
+    else {
+        view = <AddUsers addUser={addUser} />
+    }
+
+
     return (
         <div className="main-game">
             <h2>num playes {users.length}</h2>
-            {users.length >= 3 && start===false&&
+            {users.length >= 3 && start === false &&
                 <button onClick={() => { startGameClick() }}>Start Game</button>
             }
 
